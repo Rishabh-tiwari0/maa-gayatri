@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-brand-deep antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid #129990;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-pad {
+    @apply py-14 sm:py-20;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-care-teal;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-blue px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-deep;
+  }
+  .btn-emergency {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-pulse-red px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-pulse-bright;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-blue px-6 py-3 text-sm font-semibold text-brand-blue transition hover:bg-brand-blue hover:text-white;
+  }
+  .card {
+    @apply rounded-2xl bg-white p-6 shadow-card ring-1 ring-black/5;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-brand-deep placeholder:text-slate-400 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20;
+  }
+  .label-field {
+    @apply mb-1.5 block text-sm font-medium text-brand-deep;
+  }
+}
+
+/* Signature vital-line divider: an animated ECG trace used as the site's
+   recurring visual motif, tying every section back to a monitored heartbeat. */
+.vital-divider {
+  width: 100%;
+  height: 32px;
+}
+.vital-divider path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: draw-vital 1.8s ease-out forwards;
+}
+@keyframes draw-vital {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vital-divider path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
